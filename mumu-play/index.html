@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MuMu 練習樂園</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff7d6,#ffe3f1 55%,#dff3ff);min-height:100vh;color:#333}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{text-align:center;font-size:44px;margin:10px 0 2px;color:#e65100}
+.sub{text-align:center;font-size:22px;color:#666;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{border:0;border-radius:24px;padding:22px 14px;font-size:32px;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);min-height:118px}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.card small{display:block;font-size:19px;font-weight:600;margin-top:6px;opacity:.95}
+.card .best{color:#fff59d}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:8px 16px;font-size:22px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-size:24px;font-weight:800;cursor:pointer;background:#ff9800;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn.blue{background:#2196f3}.btn.green{background:#43a047}
+.qbox{background:#fff;border-radius:28px;padding:26px 18px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.12);min-height:300px}
+.qtext{font-size:44px;font-weight:800;line-height:1.5}
+.visual{font-size:56px;line-height:1.35;letter-spacing:4px;margin:14px 0;word-break:break-all}
+.visual .grp{display:inline-block;margin:0 14px;vertical-align:top}
+.visual .plus{font-size:48px;font-weight:900;color:#e65100;vertical-align:top}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.opt{border:4px solid #ffd54f;background:#fffde7;border-radius:24px;padding:20px 8px;font-size:42px;font-weight:800;cursor:pointer;min-height:104px;color:#333}
+.opt:active{transform:scale(.98)}
+.opt.wrong{opacity:.35;filter:grayscale(1);pointer-events:none}
+.opt.right{background:#c8e6c9;border-color:#43a047}
+.feedback{text-align:center;font-size:34px;font-weight:900;min-height:52px;margin-top:14px;color:#2e7d32}
+.center{text-align:center}.stars{font-size:54px;letter-spacing:4px}.hidden{display:none}
+.z{display:inline-flex;align-items:flex-start;margin-right:.06em}
+.zc{position:relative;width:.58em;font-size:.34em;line-height:1.08;display:flex;flex-direction:column;align-items:flex-start;margin-left:.03em;padding-top:.08em}
+.zc i{font-style:normal}
+.zc .tone{position:absolute;left:60%;top:0;font-size:1.45em;font-weight:900;line-height:1}
+.zc .neutral{position:absolute;left:8%;top:-.55em;font-size:1.3em;font-weight:900;line-height:1}
+@media(max-width:560px){.qtext{font-size:34px}.visual{font-size:42px}.opt{font-size:34px;min-height:88px}h1{font-size:36px}}
+</style></head><body><div class="wrap">
+<div id="home"><h1>🎈 MuMu 練習樂園</h1><div class="sub" id="totalStars"></div><div class="grid" id="levelGrid"></div></div>
+<div id="play" class="hidden">
+ <div class="top"><button class="btn blue" id="homeBtn">🏠 首頁</button>
+ <span class="pill" id="prog"></span><span class="pill" id="starPill"></span>
+ <button class="btn" id="speakBtn" style="margin-left:auto">🔊 唸題目</button></div>
+ <div class="qbox"><div class="qtext" id="qtext"></div><div class="visual" id="visual"></div></div>
+ <div class="opts" id="opts"></div><div class="feedback" id="feedback"></div>
+ <div class="center"><button class="btn green hidden" id="nextBtn">下一題 ➜</button></div>
+</div>
+<div id="done" class="hidden center"><h1>🎉 完成了！</h1><div class="stars" id="doneStars"></div>
+ <div class="qtext" id="doneText"></div><br>
+ <button class="btn green" id="againBtn">再玩一次</button>
+ <button class="btn blue" id="doneHomeBtn">🏠 回首頁</button></div>
+</div>
+<script>
+/*GEN-BEGIN*/
+const ZY37="ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ".split("");
+const EMOJI=["🍎","⭐","🐶","🐱","🍌","🚗","🌸","🐰","🍓","⚽","🦋","🍊"];
+const ANIMALS=["🐶","🐱","🐰","🐷","🐸","🐵","🦁","🐼"];
+const FIRST_BANK=[["🐱","貓","ㄇ"],["🐶","狗","ㄍ"],["🍎","蘋果","ㄆ"],["🍌","香蕉","ㄒ"],["🐰","兔子","ㄊ"],["🚗","車子","ㄔ"],["🌸","花","ㄏ"],["⭐","星星","ㄒ"],["🐷","豬","ㄓ"],["🍓","草莓","ㄘ"],["🦋","蝴蝶","ㄏ"],["🐸","青蛙","ㄑ"],["🍊","橘子","ㄐ"],["⚽","球","ㄑ"],["🐵","猴子","ㄏ"],["🦁","獅子","ㄕ"]];
+const SPELL_BANK=[["🐱","貓","ㄇㄠ"],["🐶","狗","ㄍㄡˇ"],["🍎","蘋果","ㄆㄧㄥˊㄍㄨㄛˇ"],["🌸","花","ㄏㄨㄚ"],["🐰","兔","ㄊㄨˋ"],["🚗","車","ㄔㄜ"],["⭐","星","ㄒㄧㄥ"],["🐷","豬","ㄓㄨ"],["🍓","莓","ㄇㄟˊ"],["🐸","蛙","ㄨㄚ"],["🍊","橘","ㄐㄩˊ"],["⚽","球","ㄑㄧㄡˊ"],["🐵","猴","ㄏㄡˊ"],["🦁","獅","ㄕ"],["🍌","蕉","ㄐㄧㄠ"],["🦋","蝶","ㄉㄧㄝˊ"]];
+const TONE_SETS=[
+ {base:"ㄇㄚ",items:[["👩","媽","ˉ"],["🌿","麻","ˊ"],["🐴","馬","ˇ"],["😠","罵","ˋ"]]},
+ {base:"ㄊㄤ",items:[["🍲","湯","ˉ"],["🍬","糖","ˊ"],["🛏️","躺","ˇ"],["🔥","燙","ˋ"]]},
+ {base:"ㄧ",items:[["👕","衣","ˉ"],["👵","姨","ˊ"],["🪑","椅","ˇ"],["💡","意","ˋ"]]},
+ {base:"ㄨ",items:[["🏠","屋","ˉ"],["🚫","無","ˊ"],["5️⃣","五","ˇ"],["🌫️","霧","ˋ"]]}];
+const LEVELS=[
+ {id:"count",name:"數一數",icon:"🍎",color:"#ef5350"},
+ {id:"compare",name:"比多少",icon:"⚖️",color:"#ab47bc"},
+ {id:"missing",name:"缺了哪個數",icon:"🔢",color:"#5c6bc0"},
+ {id:"pattern",name:"規律排排看",icon:"🔁",color:"#26a69a"},
+ {id:"ordinal",name:"第幾個",icon:"🐶",color:"#66bb6a"},
+ {id:"add",name:"看圖加法",icon:"➕",color:"#ffa726"},
+ {id:"sub",name:"看圖減法",icon:"➖",color:"#ff7043"},
+ {id:"make10",name:"湊10",icon:"🔟",color:"#ec407a"},
+ {id:"zyorder",name:"注音順序",icon:"ㄅ",color:"#42a5f5"},
+ {id:"findsame",name:"找一找",icon:"🔍",color:"#7e57c2"},
+ {id:"first",name:"第一個音",icon:"👂",color:"#26c6da"},
+ {id:"spell",name:"拼一拼",icon:"🧩",color:"#9ccc65"},
+ {id:"tone",name:"聲調",icon:"🎵",color:"#c0ca33"},
+ {id:"mix",name:"綜合挑戰",icon:"🏆",color:"#8d6e63"}];
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function numOpts(ans,min,max,n=4){const s=new Set([ans]);let g=0;while(s.size<n&&g++<200){const v=ans+ri(-3,3);if(v>=min&&v<=max)s.add(v)}while(s.size<n)s.add(ri(min,max));return shuffle([...s]).map(v=>({t:String(v),type:"num",val:v}))}
+function mk(q,visual,options,ansVal,speak,meta){const answer=options.findIndex(o=>o.val===ansVal);return{q,visual,options,answer,speak:speak||q,meta:meta||{},key:q+"|"+visual+"|"+ansVal}}
+function genCount(){const n=ri(1,10),e=pick(EMOJI);return mk("數一數，有幾個？",e.repeat(n),numOpts(n,1,12),n,"數一數，有幾個？",{kind:"count",n})}
+function genCompare(){let a=ri(1,9),b=ri(1,9);if(a===b)b=a===9?8:a+1;const e1=pick(EMOJI);let e2=pick(EMOJI);if(e2===e1)e2="⭐";
+ const opts=[{t:"左邊多",type:"word",val:"L"},{t:"右邊多",type:"word",val:"R"}];
+ return mk("哪一邊比較多？",`<span class="grp">${e1.repeat(a)}</span><span class="grp">${e2.repeat(b)}</span>`,opts,a>b?"L":"R","哪一邊比較多？",{kind:"compare",a,b})}
+function genMissing(){const start=ri(1,6),step=pick([1,1,2]),pos=ri(1,3);const seq=[0,1,2,3,4].map(i=>start+i*step);const ans=seq[pos];
+ return mk("缺了哪個數？",seq.map((v,i)=>i===pos?"❓":v).join("　"),numOpts(ans,1,20),ans,"缺了哪個數？",{kind:"missing",seq,pos})}
+function genPattern(){const[a,b]=shuffle(EMOJI).slice(0,2);const type=pick(["AB","AAB","ABB"]);let pat;
+ if(type==="AB")pat=[a,b,a,b,a];else if(type==="AAB")pat=[a,a,b,a,a];else pat=[a,b,b,a,b];
+ const ans=b;const others=shuffle(EMOJI.filter(e=>e!==a&&e!==b)).slice(0,2);
+ const opts=shuffle([ans,a,...others]).map(e=>({t:e,type:"emoji",val:e}));
+ return mk("接下來是哪一個？",pat.join("")+"❓",opts,ans,"接下來是哪一個？",{kind:"pattern",pat,type})}
+function genOrdinal(){const row=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,5);const k=ri(1,5);const ans=row[k-1];
+ const base=row.slice(0,4).includes(ans)?row.slice(0,4):[ans,...row.filter(e=>e!==ans).slice(0,3)];
+ const opts=shuffle(base).map(e=>({t:String(e),type:"num",val:e}));
+ return mk(`第${k}個是幾？`,row.join("　"),opts,ans,`第${k}個是幾？`,{kind:"ordinal",row,k})}
+function genAdd(){const a=ri(1,8),b=ri(1,10-a),e=pick(EMOJI);
+ return mk(`${a} 加 ${b} 是多少？`,`<span class="grp">${e.repeat(a)}</span><span class="plus">＋</span><span class="grp">${e.repeat(b)}</span>`,numOpts(a+b,1,12),a+b,`${a}加${b}是多少？`,{kind:"add",a,b})}
+function genSub(){const a=ri(3,10),b=ri(1,a-1),e=pick(EMOJI);
+ return mk(`${a} 減 ${b} 是多少？`,`<span class="grp">${e.repeat(a)}</span><span class="plus">－</span><span class="grp">${e.repeat(b)}</span>`,numOpts(a-b,0,10),a-b,`${a}減${b}是多少？`,{kind:"sub",a,b})}
+function genMake10(){const a=ri(1,9),e=pick(EMOJI);
+ return mk(`${a} 再加幾個是 10？`,`<span class="grp">${e.repeat(a)}</span><span class="plus">＋ ❓ ＝ 10</span>`,numOpts(10-a,1,10),10-a,`${a}再加幾個是十？`,{kind:"make10",a})}
+function genZyOrder(){const next=Math.random()<0.7;const idx=next?ri(0,35):ri(1,36);const ans=next?ZY37[idx+1]:ZY37[idx-1];
+ const pool=shuffle(ZY37.filter(z=>z!==ans)).slice(0,3);
+ const opts=shuffle([ans,...pool]).map(z=>({t:z,type:"zy",val:z}));
+ const q=next?`「${ZY37[idx]}」的下一個是？`:`「${ZY37[idx]}」的上一個是？`;
+ return mk(q,"",opts,ans,q,{kind:"zyorder",idx,next})}
+function genFindSame(){const target=pick(ZY37);const pool=shuffle(ZY37.filter(z=>z!==target)).slice(0,3);
+ const opts=shuffle([target,...pool]).map(z=>({t:z,type:"zy",val:z}));
+ return mk(`找一找，哪一個是「${target}」？`,target,opts,target,`找一找，哪一個是${target}？`,{kind:"findsame",target})}
+function genFirst(){const[e,w,first]=pick(FIRST_BANK);const pool=shuffle(ZY37.filter(z=>z!==first)).slice(0,3);
+ const opts=shuffle([first,...pool]).map(z=>({t:z,type:"zy",val:z}));
+ return mk(`「${w}」的第一個音是？`,"",opts,first,`${w}的第一個音是？`,{kind:"first",word:w,first})}
+function genSpell(){const item=pick(SPELL_BANK);const others=shuffle(SPELL_BANK.filter(x=>x[2]!==item[2]&&x[1]!==item[1])).slice(0,3);
+ const opts=shuffle([item,...others]).map(x=>({t:x[1],type:"word",val:x[1],pron:x[2]}));
+ return mk("拼一拼，是哪一個？",item[2],opts,item[1],`拼一拼，${item[2]}是哪一個？`,{kind:"spell",pron:item[2]})}
+function genTone(){const set=pick(TONE_SETS);const item=pick(set.items);
+ const correct=set.base+(item[2]==="ˉ"?"":item[2]);
+ const opts=shuffle(set.items).map(x=>({t:set.base+(x[2]==="ˉ"?"":x[2]),type:"zy",val:set.base+(x[2]==="ˉ"?"":x[2]),pron:set.base+x[2]}));
+ return mk(`「${item[1]}」的注音是哪一個？`,"",opts,correct,`${item[1]}的注音是哪一個？`,{kind:"tone",pron:set.base+item[2],word:item[1]})}
+const GENS={count:genCount,compare:genCompare,missing:genMissing,pattern:genPattern,ordinal:genOrdinal,add:genAdd,sub:genSub,make10:genMake10,zyorder:genZyOrder,findsame:genFindSame,first:genFirst,spell:genSpell,tone:genTone};
+function genQuestion(levelId){if(levelId==="mix")return GENS[pick(Object.keys(GENS))]();return GENS[levelId]()}
+function genSet(levelId,n=10){const out=[],seen=new Set();let g=0;while(out.length<n&&g++<500){const q=genQuestion(levelId);if(seen.has(q.key))continue;seen.add(q.key);out.push(q)}return out}
+/*GEN-END*/
+</script>
+<script>
+const ZYMAP={"數":"ㄕㄨˇ","一":"ㄧ","比":"ㄅㄧˇ","多":"ㄉㄨㄛ","缺":"ㄑㄩㄝ","了":"ㄌㄜ˙","哪":"ㄋㄚˇ","個":"ㄍㄜ˙","規":"ㄍㄨㄟ","律":"ㄌㄩˋ","排":"ㄆㄞˊ","看":"ㄎㄢˋ","第":"ㄉㄧˋ","幾":"ㄐㄧˇ","圖":"ㄊㄨˊ","加":"ㄐㄧㄚ","法":"ㄈㄚˇ","減":"ㄐㄧㄢˇ","湊":"ㄘㄡˋ","注":"ㄓㄨˋ","音":"ㄧㄣ","順":"ㄕㄨㄣˋ","序":"ㄒㄩˋ","找":"ㄓㄠˇ","同":"ㄊㄨㄥˊ","符":"ㄈㄨˊ","號":"ㄏㄠˋ","拼":"ㄆㄧㄣ","聲":"ㄕㄥ","調":"ㄊㄧㄠˋ","綜":"ㄗㄨㄥ","合":"ㄏㄜˊ","挑":"ㄊㄧㄠˇ","戰":"ㄓㄢˋ","有":"ㄧㄡˇ","是":"ㄕˋ","誰":"ㄕㄟˊ","左":"ㄗㄨㄛˇ","邊":"ㄅㄧㄢ","右":"ㄧㄡˋ","下":"ㄒㄧㄚˋ","上":"ㄕㄤˋ","接":"ㄐㄧㄝ","來":"ㄌㄞˊ","再":"ㄗㄞˋ","少":"ㄕㄠˇ","貓":"ㄇㄠ","狗":"ㄍㄡˇ","蘋":"ㄆㄧㄥˊ","果":"ㄍㄨㄛˇ","香":"ㄒㄧㄤ","蕉":"ㄐㄧㄠ","兔":"ㄊㄨˋ","子":"ㄗˇ","車":"ㄔㄜ","花":"ㄏㄨㄚ","星":"ㄒㄧㄥ","豬":"ㄓㄨ","草":"ㄘㄠˇ","莓":"ㄇㄟˊ","蝴":"ㄏㄨˊ","蝶":"ㄉㄧㄝˊ","青":"ㄑㄧㄥ","蛙":"ㄨㄚ","橘":"ㄐㄩˊ","球":"ㄑㄧㄡˊ","猴":"ㄏㄡˊ","獅":"ㄕ","媽":"ㄇㄚ","麻":"ㄇㄚˊ","馬":"ㄇㄚˇ","罵":"ㄇㄚˋ","湯":"ㄊㄤ","糖":"ㄊㄤˊ","躺":"ㄊㄤˇ","燙":"ㄊㄤˋ","衣":"ㄧ","姨":"ㄧˊ","椅":"ㄧˇ","意":"ㄧˋ","屋":"ㄨ","無":"ㄨˊ","五":"ㄨˇ","霧":"ㄨˋ","首":"ㄕㄡˇ","頁":"ㄧㄝˋ","唸":"ㄋㄧㄢˋ","題":"ㄊㄧˊ","目":"ㄇㄨˋ","答":"ㄉㄚˊ","對":"ㄉㄨㄟˋ","好":"ㄏㄠˇ","棒":"ㄅㄤˋ","想":"ㄒㄧㄤˇ","完":"ㄨㄢˊ","成":"ㄔㄥˊ","玩":"ㄨㄢˊ","回":"ㄏㄨㄟˊ","練":"ㄌㄧㄢˋ","習":"ㄒㄧˊ","樂":"ㄌㄜˋ","園":"ㄩㄢˊ"};
+const TONES="ˊˇˋ˙";
+function zyHTML(text){let h="";for(const ch of String(text)){const zy=ZYMAP[ch];
+ if(!zy){h+=ch;continue}
+ let tone="",body=zy;const last=zy[zy.length-1];
+ if(TONES.includes(last)){tone=last;body=zy.slice(0,-1)}
+ const syms=body.split("").map(s=>`<i>${s}</i>`).join("");
+ const t=tone==="˙"?`<span class="neutral">˙</span>`:tone?`<span class="tone">${tone}</span>`:"";
+ h+=`<span class="z"><span>${ch}</span><span class="zc">${t}${syms}</span></span>`}
+ return h}
+let cur=null,qs=[],qi=0,stars=0,answered=false;
+const $=id=>document.getElementById(id);
+function best(id){return +(localStorage.getItem("mumu_best_"+id)||0)}
+function renderHome(){$("home").classList.remove("hidden");$("play").classList.add("hidden");$("done").classList.add("hidden");
+ const total=LEVELS.reduce((s,l)=>s+best(l.id),0);
+ $("totalStars").innerHTML=zyHTML("一起來練習")+"　⭐ "+total;
+ $("levelGrid").innerHTML=LEVELS.map(l=>`<button class="card" style="background:${l.color}" onclick="startLevel('${l.id}')">${l.icon} ${zyHTML(l.name)}<small>10 題${best(l.id)?`　<span class="best">⭐ 最佳 ${best(l.id)}</span>`:""}</small></button>`).join("")}
+function startLevel(id){cur=id;qs=genSet(id,10);qi=0;stars=0;
+ $("home").classList.add("hidden");$("done").classList.add("hidden");$("play").classList.remove("hidden");showQ()}
+function showQ(){answered=false;const q=qs[qi];
+ $("prog").textContent=`第 ${qi+1} / ${qs.length} 題`;$("starPill").textContent="⭐ "+stars;
+ $("qtext").innerHTML=zyHTML(q.q);$("visual").innerHTML=q.visual;
+ $("feedback").textContent="";$("nextBtn").classList.add("hidden");
+ $("opts").innerHTML=q.options.map((o,i)=>`<button class="opt" onclick="choose(${i},this)">${o.type==="word"?zyHTML(o.t):o.t}</button>`).join("");
+ speak(q.speak)}
+function choose(i,el){if(answered)return;const q=qs[qi];
+ if(i===q.answer){answered=true;stars++;el.classList.add("right");
+  $("starPill").textContent="⭐ "+stars;$("feedback").innerHTML=zyHTML("答對了，好棒")+" ⭐";
+  speak("答對了，好棒！");$("nextBtn").classList.remove("hidden");
+  setTimeout(()=>{if(answered)next()},1600)}
+ else{el.classList.add("wrong");$("feedback").innerHTML=zyHTML("再想想看");speak("再想想看")}}
+function next(){qi++;if(qi>=qs.length)finish();else showQ()}
+function finish(){$("play").classList.add("hidden");$("done").classList.remove("hidden");
+ if(stars>best(cur))localStorage.setItem("mumu_best_"+cur,stars);
+ $("doneStars").textContent="⭐".repeat(Math.min(stars,10))||"☆";
+ $("doneText").innerHTML=zyHTML("完成了")+" "+stars+" / "+qs.length+" ⭐";speak("完成了，你好棒！")}
+function speak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="zh-TW";u.rate=0.75;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+$("speakBtn").onclick=()=>speak(qs[qi].speak);
+$("nextBtn").onclick=next;$("homeBtn").onclick=renderHome;$("doneHomeBtn").onclick=renderHome;
+$("againBtn").onclick=()=>startLevel(cur);
+renderHome();
+</script></body></html>
